@@ -298,11 +298,51 @@
   .ai-hint.good{color:var(--brand-d)}
   details.ai-set{border:1px solid var(--line);border-radius:10px;padding:4px 12px;margin-bottom:12px;background:#fafbfe}
   details.ai-set summary{cursor:pointer;font-size:13px;font-weight:600;padding:8px 0;color:var(--brand-d)}
-  .chat{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 8px}
-  .msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-  .msg.user{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .msg.ai{background:#f1f4f9;color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
-  .msg.sys{background:#fff7e8;color:#8a5a00;font-size:12px;align-self:center;text-align:center;border:1px solid #f3e0b5}
+  .chat{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:8px 4px}
+  .msg{display:flex;gap:8px;align-items:flex-start;width:fit-content;max-width:94%}
+  .msg-user{align-self:flex-end;flex-direction:row-reverse}
+  .msg-ai{align-self:flex-start}
+  .msg-avatar{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;
+    justify-content:center;font-size:13px;font-weight:600;color:#fff}
+  .msg-user .msg-avatar{background:#6b7a90}
+  .msg-ai .msg-avatar{background:linear-gradient(135deg,#2f6df0,#46c2a8)}
+  .msg-body{min-width:0;max-width:100%}
+  .msg-bubble{display:inline-block;width:fit-content;max-width:100%;padding:10px 13px;
+    border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .msg-user .msg-bubble{background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+  .msg-ai .msg-bubble{background:#f1f4f9;color:var(--ink);border-bottom-left-radius:4px}
+  .md-p{white-space:pre-wrap;word-break:break-word}
+  .md-h{font-weight:700;margin:8px 0 4px;line-height:1.4}
+  .md-h1{font-size:18px}.md-h2{font-size:16px}.md-h3{font-size:15px}
+  .md-h4,.md-h5,.md-h6{font-size:14px}
+  .md-list{margin:6px 0;padding-left:22px}
+  .md-list li{margin:2px 0}
+  .md-quote{margin:8px 0;padding:6px 10px;border-left:3px solid var(--brand,#ff7a18);
+    background:var(--field,#f5f7fa);color:var(--sub,#6b7482);border-radius:0 8px 8px 0}
+  .md-pre{margin:8px 0;padding:10px 12px;border-radius:8px;background:#1a1e25;color:#e8ecf2;
+    overflow-x:auto;font-size:12px;line-height:1.5;white-space:pre}
+  .md-pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .msg-bubble code{background:var(--field,#f5f7fa);padding:1px 5px;border-radius:4px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  .md-hr{border:none;border-top:1px solid var(--line,#dfe4ec);margin:10px 0}
+  .msg-bubble a{color:var(--brand,#ff7a18);text-decoration:underline}
+  @media(max-width:700px){
+    .md-quote{background:#222831;color:#c3cbd6}
+    .msg-bubble code{background:#222831;color:#c3cbd6}
+    .md-hr{border-top-color:#3a4350}
+  }
+  .md-table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px;table-layout:auto}
+  .md-table th,.md-table td{border:1px solid var(--line,#dfe4ec);padding:5px 8px;text-align:left;
+    word-break:break-word;vertical-align:top}
+  .md-table th{background:var(--field,#f5f7fa);font-weight:600}
+  @media(max-width:700px){
+    .md-table th,.md-table td{border-color:#3a4350}
+    .md-table th{background:#222831}
+  }
+  .msg-meta{font-size:11px;color:var(--muted);margin-top:4px;padding:0 2px}
+  .msg-user .msg-meta{text-align:right}
+  .msg-sys{align-self:center;background:#fff7e8;color:#8a5a00;font-size:12px;
+    padding:6px 12px;border-radius:10px;border:1px solid #f3e0b5;text-align:center}
   .ai-bar{display:flex;gap:10px;margin-top:12px}
   .ai-bar input{flex:1}
   .ai-bar .btn{flex:none;white-space:nowrap}
@@ -406,7 +446,7 @@
     .bp-dlg-body{color:#8d97a5}
     .bp-dlg-icon{background:#2a303b;color:#ff9a45}
     /* AI 区 */
-    .chat,.msg,.msg.user,.msg.ai,.msg.sys,.ai-bar,.ai-quick,.thinking,
+    .chat,.msg,.msg-user,.msg-ai,.msg-sys,.ai-bar,.ai-quick,.thinking,
     details.ai-set,details.ai-set summary{background:#12161c;border-color:#2b313b;color:#c3cbd6}
     /* ===== 血压趋势板块：对齐小程序 ===== */
     .chart-box{height:190px}
@@ -451,8 +491,8 @@
     .ai-hint.good{color:#ffa257}
     details.ai-set{background:#12161c;border-color:#2b313b}
     details.ai-set summary{color:#ffa257}
-    .msg.user{background:#ff7a18;color:#1a1005}
-    .msg.sys{background:#3a2d1e;border-color:#8a5322;color:#ffb066}
+    .msg-user{background:#ff7a18;color:#1a1005}
+    .msg-sys{background:#3a2d1e;border-color:#8a5322;color:#ffb066}
     .ai-quick button{background:#1a1e25;color:#c3cbd6;border-color:#5a6675}
     .copyright{color:#8d97a5;border-color:#2b313b}
     .copyright .cp-sub{color:#6b7482}
@@ -2419,13 +2459,82 @@ async function fetchModels(){
     aiStatus('获取失败：' + e.message + '。若提示跨域，请改用「服务转发」模式。');
   }
 }
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function renderMd(s){
+  const src=escHtml(s);
+  const lines=src.split('\n');
+  let out='',i=0;
+  const isSep=l=>/^\|?[\s:|-]+\|?$/.test(l) && l.indexOf('-')>=0;
+  const cells=l=>l.replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim());
+  const inline=x=>x
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/~~(.+?)~~/g,'<del>$1</del>')
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>');
+  while(i<lines.length){
+    const line=lines[i];
+    // 代码块 ```
+    if(/^\s*```/.test(line)){
+      let code=''; i++;
+      while(i<lines.length && !/^\s*```/.test(lines[i])){ code+=lines[i]+'\n'; i++; }
+      if(i<lines.length) i++;
+      out+='<pre class="md-pre"><code>'+code.trim()+'</code></pre>'; continue;
+    }
+    // 表格
+    if(line.indexOf('|')>=0 && i+1<lines.length && isSep(lines[i+1])){
+      const head=cells(line);
+      let html='<table class="md-table"><thead><tr>'+head.map(h=>'<th>'+inline(h)+'</th>').join('')+'</tr></thead><tbody>';
+      i+=2;
+      while(i<lines.length && lines[i].indexOf('|')>=0 && lines[i].trim()!==''){
+        html+='<tr>'+cells(lines[i]).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>'; i++;
+      }
+      out+=html+'</tbody></table>'; continue;
+    }
+    // 标题
+    const hm=line.match(/^\s*(#{1,6})\s+(.+)$/);
+    if(hm){ const lv=hm[1].length; out+='<div class="md-h md-h'+lv+'">'+inline(hm[2])+'</div>'; i++; continue; }
+    // 分割线
+    if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)){ out+='<hr class="md-hr">'; i++; continue; }
+    // 引用
+    if(/^\s*(>|&gt;)\s?/.test(line)){
+      let q='';
+      while(i<lines.length && /^\s*(>|&gt;)\s?/.test(lines[i])){ q+=lines[i].replace(/^\s*(>|&gt;)\s?/,'')+'\n'; i++; }
+      out+='<blockquote class="md-quote">'+inline(q.trim())+'</blockquote>'; continue;
+    }
+    // 无序列表
+    if(/^\s*[-*+]\s+/.test(line)){
+      let items=[];
+      while(i<lines.length && /^\s*[-*+]\s+/.test(lines[i])){ items.push(lines[i].replace(/^\s*[-*+]\s+/,'')); i++; }
+      out+='<ul class="md-list">'+items.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>'; continue;
+    }
+    // 有序列表
+    if(/^\s*\d+\.\s+/.test(line)){
+      let items=[];
+      while(i<lines.length && /^\s*\d+\.\s+/.test(lines[i])){ items.push(lines[i].replace(/^\s*\d+\.\s+/,'')); i++; }
+      out+='<ol class="md-list">'+items.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ol>'; continue;
+    }
+    // 普通段落：收集连续非空非特殊行，保留换行
+    if(line.trim()===''){ out+='\n'; i++; continue; }
+    out+='<div class="md-p">'+inline(line)+'</div>'; i++;
+  }
+  return out;
+}
 function appendMsg(box, role, text){
-  const div = document.createElement('div');
-  div.className = 'msg ' + role;
-  div.textContent = text;
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-  return div;
+  const d=document.createElement('div'); d.className='msg msg-'+role;
+  const av=document.createElement('div'); av.className='msg-avatar'; av.textContent=role==='user'?'我':(role==='ai'?'AI':'系统');
+  const body=document.createElement('div'); body.className='msg-body';
+  const bubble=document.createElement('div'); bubble.className='msg-bubble';
+  if(role==='ai') bubble.innerHTML=renderMd(text); else bubble.textContent=text;
+  body.appendChild(bubble); d.appendChild(av); d.appendChild(body);
+  box.appendChild(d); box.scrollTop=box.scrollHeight;
+  d._bubble=bubble; return d;
+}
+function setMsgMeta(node,text){
+  if(!node) return;
+  let m=node.querySelector('.msg-meta');
+  if(!m){ m=document.createElement('div'); m.className='msg-meta'; node.querySelector('.msg-body').appendChild(m); }
+  m.textContent=text;
 }
 function buildRecordSummary(){
   const arr = load();
@@ -2493,7 +2602,7 @@ async function sendAi(){
     const data = await resp.json();
     const reply = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '(无返回内容)';
     thinking.classList.remove('thinking');
-    thinking.textContent = reply;
+    thinking.innerHTML = renderMd(reply);
     aiHistory.push({role:'user', content:text});
     aiHistory.push({role:'assistant', content:reply});
     if (aiHistory.length > 16) aiHistory = aiHistory.slice(-16);
