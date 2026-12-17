@@ -2596,20 +2596,20 @@ async function sendAi(){
     if (!resp.ok){
       const errTxt = await resp.text();
       thinking.classList.remove('thinking');
-      thinking.textContent = '请求失败（'+resp.status+'）：' + errTxt.slice(0,300)
+      thinking._bubble.textContent = '请求失败（'+resp.status+'）：' + errTxt.slice(0,300)
         + (useProxy ? '' : '\n若是 Failed to fetch / CORS，说明该服务商不允许浏览器直连；可换用支持跨域的服务商，或在支持服务转发的版本里开启转发。');
       return;
     }
     const data = await resp.json();
     const reply = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '(无返回内容)';
     thinking.classList.remove('thinking');
-    thinking.innerHTML = renderMd(reply);
+    thinking._bubble.innerHTML = renderMd(reply);
     aiHistory.push({role:'user', content:text});
     aiHistory.push({role:'assistant', content:reply});
     if (aiHistory.length > 16) aiHistory = aiHistory.slice(-16);
   }catch(e){
     thinking.classList.remove('thinking');
-    thinking.textContent = '网络或调用出错：' + e.message
+    thinking._bubble.textContent = '网络或调用出错：' + e.message
       + '\n（该服务商可能不允许浏览器直连；可换用支持跨域的服务商）';
   }
 }
